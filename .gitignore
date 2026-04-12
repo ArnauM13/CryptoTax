@@ -1,5 +1,5 @@
 # Personal financial data - NEVER commit these files
-# CSV exports from your exchange (real transaction data)
+# CSV exports (real transaction data)
 Realized_Capital_Gains*.csv
 Income_Gains*.csv
 Transactions*.csv
@@ -10,17 +10,10 @@ Transactions*.csv
 !sample_Transactions.csv
 
 # Generated output reports (contain personal financial data)
-reporte_renta_2025.json
-reporte_renta_2025.txt
-informe_hacienda_detallado.json
-informe_hacienda_detallado.txt
-
-# Personal declaration/report markdown files (generated from personal data)
-guia_declaracion_2025.md
-casillas_modelo_100_2024.md
-modelo_100_criptomonedas.md
-comparacion_2024_vs_2025.md
-resumen_declaracion.md
+reporte_renta_*.json
+reporte_renta_*.txt
+informe_hacienda_*.json
+informe_hacienda_*.txt
 
 # Python cache
 __pycache__/

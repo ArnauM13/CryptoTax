@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
+DEPRECATED: Usa crypto_tax_spain.py en su lugar.
+Este archivo se mantiene temporalmente por compatibilidad.
+
 Calculadora de Renta 2025 para Criptomonedas - España
 =====================================================
-
-Este programa procesa archivos CSV de transacciones de criptomonedas y calcula
-todo lo necesario para la declaración de la renta 2024 usando la normativa fiscal 2025.
-
-Autor: Comunidad Open Source
-Fecha: 2025
-Versión: 2025 (Normativa actualizada)
 """
 
 import pandas as pd

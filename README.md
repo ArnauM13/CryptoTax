@@ -1,282 +1,212 @@
-# Calculadora de Renta 2025 para Criptomonedas - España
+# Calculadora de Impuestos Crypto - Espana
 
-Este programa procesa archivos CSV de transacciones de criptomonedas y calcula todo lo necesario para la declaración de la renta 2024 usando la **normativa fiscal española 2025**.
+Herramienta open source para calcular la declaracion de la renta sobre criptomonedas segun la normativa fiscal espanola. Genera informes completos para Hacienda.
 
-## 📋 Características 2025
+## Que hace
 
-- ✅ **Ganancias/Pérdidas Realizadas**: Calcula ganancias de capital por venta de criptomonedas
-- ✅ **Ingresos por Staking**: Procesa recompensas de staking y rendimientos
-- ✅ **Cálculo de Impuestos**: Aplica la normativa fiscal española 2025
-- ✅ **NUEVO: Retenciones en Ventas**: Calcula retención del 3% en ventas de criptomonedas
-- ✅ **NUEVO: Obligaciones Informativas**: Identifica cuándo hay obligación de informar (>1000€)
-- ✅ **Reportes Completos**: Genera informes detallados para Hacienda
-- ✅ **Organización por Moneda**: Agrupa resultados por cada criptomoneda
-- ✅ **Documentación Fiscal**: Incluye respaldo completo de cálculos
+- Calcula **ganancias y perdidas patrimoniales** por venta de criptomonedas
+- Calcula **rendimientos del capital mobiliario** por staking/recompensas
+- Aplica **tramos impositivos progresivos** correctos (base del ahorro)
+- Genera **4 informes**: resumen (JSON + TXT) + detalle Hacienda (JSON + TXT)
+- Configurable por **ano fiscal** (2024, 2025...)
+- Todo desde un solo comando
 
-## 🆕 Novedades 2025
+## Como funciona
 
-### Nuevas Obligaciones Fiscales
+```
+Binance --> CoinTracking/Koinly --> 3 CSVs --> crypto_tax_spain.py --> Informes
+```
 
-- **Retención del 3%** en ventas de criptomonedas
-- **Obligación de informar** desde 1000€ de operaciones
-- **Staking considerado** como rendimiento del capital
-- **Airdrops considerados** como ingresos ordinarios
-- **Yield farming** como rendimiento del capital
+1. Conectas tu cuenta de Binance a una herramienta de tax reporting (CoinTracking, Koinly, CoinTracker...)
+2. Exportas 3 archivos CSV con el formato esperado
+3. Los pones en la misma carpeta que el script
+4. Ejecutas el programa
+5. Obtienes los informes listos para la declaracion
 
-### Cambios en la Declaración
-
-- Nuevas casillas específicas para criptomonedas
-- Obligación de informar operaciones significativas
-- Mayor control por parte de Hacienda
-
-## 🚀 Instalación
-
-1. **Instalar dependencias**:
+## Instalacion
 
 ```bash
+git clone https://github.com/ArnauM13/CryptoTax.git
+cd CryptoTax
 pip install -r requirements.txt
 ```
 
-2. **Exportar tus CSVs desde tu exchange** y renombrarlos así:
-   - `Realized_Capital_Gains.csv` — ganancias de capital realizadas
-   - `Income_Gains.csv` — ingresos por staking/recompensas
-   - `Transactions.csv` — historial completo de transacciones
+## Preparar los datos
 
-   > Ver los archivos `sample_*.csv` incluidos como referencia del formato esperado.
+### Paso 1: Exportar CSVs desde tu herramienta de tax reporting
 
-## 📊 Uso
+Conecta tu cuenta de Binance a [CoinTracking](https://cointracking.info), [Koinly](https://koinly.io) o similar via API. Luego exporta estos 3 archivos:
 
-### Ejecución Simple
+| Archivo | Contenido |
+|---------|-----------|
+| `Realized_Capital_Gains.csv` | Ganancias de capital realizadas |
+| `Income_Gains.csv` | Ingresos por staking/recompensas |
+| `Transactions.csv` | Historial completo de transacciones |
+
+### Paso 2: Formato esperado
+
+Los CSVs deben tener estas columnas exactas (ver archivos `sample_*.csv` como referencia):
+
+**Realized_Capital_Gains.csv:**
+```
+Currency name, Currency amount, Acquired, Sold, Proceeds (EUR), Cost basis (EUR), Gains (EUR), Holding period (Days), Transaction type, Label
+```
+
+**Income_Gains.csv:**
+```
+Date, Asset, Amount, Price per unit (EUR), Value (EUR), Transaction Type, Label
+```
+
+**Transactions.csv:**
+```
+ID, Date, Type, Label, Sent Amount, Sent Currency, Sent Address, Received Amount, Received Currency, Fee Amount, Fee Currency, Comment
+```
+
+### Paso 3: Renombrar y colocar
+
+Renombra los archivos exportados a los nombres exactos de arriba y colocales en la carpeta del proyecto (o usa `--data-dir`).
+
+## Uso
+
+### Ejecucion simple (ano fiscal anterior por defecto)
 
 ```bash
-python calculadora_renta_2025.py
+python crypto_tax_spain.py
 ```
 
-### Uso Programático
+### Especificar ano fiscal
+
+```bash
+python crypto_tax_spain.py --year 2024
+```
+
+### Opciones avanzadas
+
+```bash
+python crypto_tax_spain.py --year 2024 --data-dir ./mis_datos --output-dir ./informes
+```
+
+| Opcion | Descripcion | Default |
+|--------|-------------|---------|
+| `--year` | Ano fiscal a declarar | Ano actual - 1 |
+| `--data-dir` | Directorio con los CSVs | `.` (directorio actual) |
+| `--output-dir` | Directorio para los informes | `.` (directorio actual) |
+
+## Archivos generados
+
+El programa genera 4 archivos:
+
+| Archivo | Contenido |
+|---------|-----------|
+| `reporte_renta_{year}.json` | Resumen estructurado (JSON) |
+| `reporte_renta_{year}.txt` | Resumen legible (texto) |
+| `informe_hacienda_{year}.json` | Detalle por transaccion (JSON) |
+| `informe_hacienda_{year}.txt` | Detalle para Hacienda (texto) |
+
+## Tramos fiscales
+
+### Ganancias patrimoniales (normativa 2025, para renta 2024)
+
+| Tramo | Tipo |
+|-------|------|
+| 0 - 6.000 EUR | 19% |
+| 6.000 - 50.000 EUR | 21% |
+| 50.000 - 200.000 EUR | 23% |
+| 200.000 - 300.000 EUR | 27% |
+| > 300.000 EUR | 28% |
+
+### Rendimientos del capital mobiliario (staking)
+
+Mismos tramos que ganancias patrimoniales (base imponible del ahorro).
+
+### Normativa 2026 (para renta 2025)
+
+| Tramo | Ganancias | Staking |
+|-------|-----------|---------|
+| 0 - 6.000 EUR | 9% | 19% |
+| 6.000 - 50.000 EUR | 10% | 21% |
+| 50.000 - 200.000 EUR | 11% | 23% |
+| 200.000 - 300.000 EUR | 12% | 26% |
+| > 300.000 EUR | 13% | 26% |
+
+## Anadir nuevos anos fiscales
+
+Edita el diccionario `TAX_CONFIG` en `crypto_tax_spain.py`:
 
 ```python
-from calculadora_renta_2025 import CalculadoraRentaCrypto2025
-
-# Crear instancia
-calculadora = CalculadoraRentaCrypto2025()
-
-# Ejecutar cálculo completo
-calculadora.ejecutar_calculo_completo()
-```
-
-## 📁 Archivos Generados
-
-El programa genera dos archivos de salida:
-
-1. **`reporte_renta_2025.json`**: Datos estructurados en formato JSON
-2. **`reporte_renta_2025.txt`**: Reporte legible en formato texto
-
-## 📋 Estructura de los Datos
-
-### Ganancias Realizadas
-
-- **Moneda**: Nombre de la criptomoneda
-- **Cantidad**: Cantidad vendida
-- **Fecha Adquisición**: Cuándo se compró
-- **Fecha Venta**: Cuándo se vendió
-- **Ingresos (EUR)**: Valor de venta en euros
-- **Coste Base (EUR)**: Coste de adquisición
-- **Ganancias (EUR)**: Ganancia o pérdida
-- **NUEVO 2025**: Retención del 3% en ventas
-
-### Ingresos por Staking
-
-- **Fecha**: Fecha del ingreso
-- **Activo**: Criptomoneda recibida
-- **Cantidad**: Cantidad recibida
-- **Precio por Unidad (EUR)**: Valor en euros
-- **Valor (EUR)**: Valor total en euros
-- **Tipo**: Tipo de transacción (Receive)
-
-## 💰 Cálculo Fiscal 2025
-
-### Ganancias de Capital
-
-- **Tramo 1**: 0€ - 6.000€ → 9%
-- **Tramo 2**: 6.000€ - 50.000€ → 10%
-- **Tramo 3**: 50.000€ - 200.000€ → 11%
-- **Tramo 4**: 200.000€ - 300.000€ → 12%
-- **Tramo 5**: >300.000€ → 13%
-- **NUEVO 2025**: Retención del 3% en ventas
-
-### Rendimientos de Capital (Staking)
-
-- **Exención**: Hasta 1.000€ anuales
-- **Retención**: 19% en origen
-- **Tipos**: Mismos que ganancias de capital
-- **NUEVO 2025**: Obligación de informar desde 1000€
-
-### Nuevas Consideraciones 2025
-
-- **Airdrops**: Considerados como ingresos ordinarios
-- **Yield Farming**: Como rendimiento del capital
-- **DeFi**: Intereses de protocolos DeFi como rendimientos
-- **NFTs**: Ganancias de capital por venta de NFTs
-
-## 📊 Ejemplo de Salida 2025
-
-```
-================================================================================
-DECLARACIÓN DE RENTA 2024 - CRIPTOMONEDAS (NORMATIVA 2025)
-================================================================================
-Fecha de cálculo: 2024-12-19 15:30:45
-Normativa aplicada: 2025
-
-1. GANANCIAS/PÉRDIDAS REALIZADAS
-----------------------------------------
-Total ingresos por ventas: 2,847.32€
-Total coste de adquisición: 1,923.45€
-Ganancias netas realizadas: 923.87€
-  - Ganancias: 1,245.67€
-  - Pérdidas: -321.80€
-Retención en ventas (3%): 85.42€
-⚠️  OBLIGACIÓN DE INFORMAR: Sí (ventas > 1000€)
-
-Detalle por moneda:
-  BTC: 456.78€
-  ETH: 234.56€
-  SOL: 232.53€
-
-2. INGRESOS POR STAKING/RECOMPENSAS
-----------------------------------------
-Total ingresos por staking: 1,234.56€
-Exención aplicada: 1,000.00€
-Base imponible staking: 234.56€
-⚠️  OBLIGACIÓN DE INFORMAR: Sí (ingresos > 1000€)
-
-Detalle por moneda:
-  MATIC: 456.78€
-  ADA: 234.56€
-  DOT: 543.22€
-
-3. CÁLCULO DE IMPUESTOS
-----------------------------------------
-Impuesto sobre Ganancias de Capital:
-  Base imponible: 923.87€
-    0€ - 6,000€ (9.0%): 83.15€
-  Total impuesto: 83.15€
-
-Impuesto sobre Rendimientos de Capital (Staking):
-  Base imponible: 234.56€
-    0€ - 6,000€ (9.0%): 21.11€
-  Total impuesto: 21.11€
-
-4. RETENCIONES 2025
-----------------------------------------
-Retención en ventas (3%): 85.42€
-Retención en staking (19%): 234.57€
-RETENCIONES TOTALES: 319.99€
-
-5. RESUMEN FINAL
-----------------------------------------
-Ganancias netas totales: 923.87€
-Ingresos staking totales: 1,234.56€
-Impuesto total ganancias: 83.15€
-Impuesto total staking: 21.11€
-Impuesto total bruto: 104.26€
-Retenciones a compensar: 319.99€
-IMPUESTO FINAL A PAGAR: -215.73€
-
-6. OBLIGACIONES INFORMATIVAS 2025
-----------------------------------------
-⚠️  VENTAS: Debe informar a Hacienda (ventas > 1000€)
-⚠️  STAKING: Debe informar a Hacienda (ingresos > 1000€)
-```
-
-## 🔒 Información para Hacienda 2025
-
-Este programa genera documentación completa que incluye:
-
-- ✅ **Trazabilidad completa**: Todas las transacciones están documentadas
-- ✅ **Cálculos verificables**: Cada paso del cálculo es transparente
-- ✅ **Archivos de respaldo**: Los CSV originales sirven como evidencia
-- ✅ **Normativa actualizada**: Sigue la normativa fiscal española 2025
-- ✅ **Nuevas obligaciones**: Incluye retenciones y obligaciones informativas
-- ✅ **Organización por moneda**: Facilita la verificación por parte de Hacienda
-
-## ⚠️ Importante 2025
-
-- **Conserve los archivos CSV originales** como respaldo
-- **Verifique las obligaciones informativas** (operaciones > 1000€)
-- **Considere las retenciones** en el cálculo final
-- **Consulte con un profesional** si tiene dudas específicas
-- **Este programa es una herramienta de ayuda**, no sustituye el asesoramiento profesional
-
-## 🆚 Diferencias con 2024
-
-| Aspecto               | 2024          | 2025                |
-| --------------------- | ------------- | ------------------- |
-| Retenciones en ventas | No            | 3%                  |
-| Obligación informar   | No específica | Desde 1000€         |
-| Airdrops              | No claro      | Ingresos ordinarios |
-| Yield farming         | No claro      | Rendimiento capital |
-| DeFi intereses        | No claro      | Rendimiento capital |
-| NFTs                  | No específico | Ganancias capital   |
-
-## 🛠️ Desarrollo
-
-### Estructura del Código
-
-```python
-class CalculadoraRentaCrypto2025:
-    ├── __init__()           # Inicialización y configuración fiscal 2025
-    ├── cargar_datos()       # Carga de archivos CSV
-    ├── limpiar_datos()      # Limpieza y preparación de datos
-    ├── calcular_ganancias_realizadas()  # Cálculo con retenciones 2025
-    ├── calcular_ingresos_staking()      # Cálculo con obligaciones 2025
-    ├── calcular_impuesto_ganancias()    # Cálculo de impuestos
-    ├── generar_reporte_completo()       # Generación de reporte 2025
-    ├── generar_reporte_texto()          # Reporte en texto
-    └── ejecutar_calculo_completo()      # Ejecución completa
-```
-
-### Configuración Fiscal 2025
-
-El programa incluye la configuración fiscal española 2025:
-
-```python
-config_fiscal = {
-    'tramo_1': {'limite': 6000, 'tipo': 0.09},
-    'tramo_2': {'limite': 50000, 'tipo': 0.10},
-    'tramo_3': {'limite': 200000, 'tipo': 0.11},
-    'tramo_4': {'limite': 300000, 'tipo': 0.12},
-    'tramo_5': {'limite': float('inf'), 'tipo': 0.13},
-    'retencion_staking': 0.19,
-    'exencion_staking': 1000,
-    'retencion_ventas': 0.03,      # NUEVO 2025
-    'obligacion_informar': 1000,   # NUEVO 2025
-    'staking_considerado_rendimiento': True,  # NUEVO 2025
-    'airdrop_considerado_ingreso': True,      # NUEVO 2025
-    'defi_yield_considerado_rendimiento': True, # NUEVO 2025
+TAX_CONFIG = {
+    2026: {  # Normativa para declarar renta 2025
+        "capital_gains_brackets": [
+            (6_000, 0.19),
+            (50_000, 0.21),
+            ...
+        ],
+        "capital_income_brackets": [...],
+        "withholding_staking": 0.19,
+        "staking_exemption": 0,
+        "sales_withholding": 0,
+        "reporting_threshold": 1_000,
+    },
 }
 ```
 
-## 🔒 Privacidad de Datos
+## Ejemplo de salida
 
-**Los archivos con tus transacciones reales NO deben subirse a Git.**
+```
+Calculadora de Impuestos Crypto - Espana
+Periodo fiscal: 2024 | Normativa: 2025
 
-El proyecto incluye un `.gitignore` que excluye automáticamente:
-- `Realized_Capital_Gains.csv`, `Income_Gains.csv`, `Transactions.csv` (tus datos reales)
-- `reporte_renta_2025.json`, `reporte_renta_2025.txt` (informes generados)
-- `informe_hacienda_detallado.json`, `informe_hacienda_detallado.txt` (informes detallados)
+================================================================================
+DECLARACION DE RENTA 2024 - CRIPTOMONEDAS (NORMATIVA 2025)
+================================================================================
 
-Solo se incluyen los archivos `sample_*.csv` con datos de ejemplo ficticios.
+1. GANANCIAS/PERDIDAS REALIZADAS
+----------------------------------------
+Total ingresos por ventas: 7,980.00E
+Total coste de adquisicion: 5,645.00E
+Ganancias netas realizadas: 2,335.00E
+  - Ganancias: 2,435.00E
+  - Perdidas: -100.00E
 
-## 📞 Soporte
+2. INGRESOS POR STAKING/RECOMPENSAS
+----------------------------------------
+Total ingresos por staking: 125.31E
+Base imponible staking: 125.31E
 
-Si tiene problemas o preguntas:
+3. CALCULO DE IMPUESTOS
+----------------------------------------
+Impuesto sobre Ganancias de Capital:
+  Base imponible: 2,335.00E
+    0E - 6,000E (19.0%): 443.65E
+  Total impuesto: 443.65E
 
-1. Verifique que los archivos CSV estén en el formato correcto (ver `sample_*.csv`)
-2. Asegúrese de que los archivos se llaman exactamente `Realized_Capital_Gains.csv`, `Income_Gains.csv` y `Transactions.csv`
-3. Asegúrese de tener instaladas las dependencias (`pip install -r requirements.txt`)
-4. Revise los mensajes de error en la consola
-5. Consulte la documentación fiscal oficial 2025
+Impuesto sobre Rendimientos de Capital (Staking):
+  Base imponible: 125.31E
+    0E - 6,000E (19.0%): 23.81E
+  Total impuesto: 23.81E
 
----
+5. RESUMEN FINAL
+----------------------------------------
+IMPUESTO FINAL A PAGAR: 443.65E
+```
 
-**Nota**: Este programa está diseñado para ayudar con la declaración de renta 2024 usando la normativa 2025, pero siempre es recomendable consultar con un profesional fiscal para casos específicos.
+## Privacidad
+
+**Tus datos reales NUNCA se suben a Git.**
+
+El `.gitignore` excluye automaticamente:
+- Los CSVs con tus transacciones reales
+- Todos los informes generados (`reporte_renta_*`, `informe_hacienda_*`)
+
+Solo se incluyen los archivos `sample_*.csv` con datos ficticios como referencia.
+
+## Importante
+
+- Este programa es una **herramienta de ayuda**, no sustituye el asesoramiento profesional
+- **Conserva los archivos CSV originales** como respaldo (Hacienda puede requerir 4 anos)
+- Los tramos fiscales pueden cambiar cada ano: verifica siempre con la normativa vigente
+- Los calculos asumen que los CSVs de entrada son correctos (FIFO ya aplicado por la herramienta de tax reporting)
+
+## Licencia
+
+MIT

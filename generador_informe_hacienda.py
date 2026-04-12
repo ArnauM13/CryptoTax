@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
+DEPRECATED: Usa crypto_tax_spain.py en su lugar.
+Este archivo se mantiene temporalmente por compatibilidad.
+
 Generador de Informe para Hacienda - Transacciones de Criptomonedas
 ===================================================================
-
-Este programa genera un informe detallado de cada transacción compatible
-con Hacienda para introducir en la declaración de la renta.
-
-Autor: Comunidad Open Source
-Fecha: 2025
 """
 
 import pandas as pd
