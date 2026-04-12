@@ -1,0 +1,40 @@
+# Personal financial data - NEVER commit these files
+# CSV exports from your exchange (real transaction data)
+Realized_Capital_Gains*.csv
+Income_Gains*.csv
+Transactions*.csv
+
+# Allow sample files
+!sample_Realized_Capital_Gains.csv
+!sample_Income_Gains.csv
+!sample_Transactions.csv
+
+# Generated output reports (contain personal financial data)
+reporte_renta_2025.json
+reporte_renta_2025.txt
+informe_hacienda_detallado.json
+informe_hacienda_detallado.txt
+
+# Personal declaration/report markdown files (generated from personal data)
+guia_declaracion_2025.md
+casillas_modelo_100_2024.md
+modelo_100_criptomonedas.md
+comparacion_2024_vs_2025.md
+resumen_declaracion.md
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Claude Code session data
+.claude/

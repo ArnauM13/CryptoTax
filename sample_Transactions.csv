@@ -1,0 +1,13 @@
+ID,Date,Type,Label,Sent Amount,Sent Currency,Sent Address,Received Amount,Received Currency,Fee Amount,Fee Currency,Comment
+a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6,2024-01-15 10:00,Trade,,0.05,BTC,"",2500.00,EUR,5.00,EUR,""
+b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7,2024-02-01 09:00,Receive,Reward,0,,"",12.5,ADA,0,,""
+c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8,2024-03-20 14:30,Trade,,1.5,ETH,"",3200.00,EUR,8.00,EUR,""
+d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9,2024-04-05 11:00,Receive,Reward,0,,"",1.2,DOT,0,,""
+e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0,2024-05-10 16:45,Trade,,10.0,SOL,"",850.00,EUR,3.00,EUR,""
+f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1,2024-06-15 13:00,Receive,Reward,0,,"",0.12,SOL,0,,""
+a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2,2024-07-22 11:00,Trade,,200.0,ADA,"",120.00,EUR,1.00,EUR,""
+b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3,2024-08-15 10:30,Trade,,500.0,MATIC,"",180.00,EUR,1.50,EUR,""
+c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4,2024-09-14 08:30,Receive,Reward,0,,"",18.0,ADA,0,,""
+d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5,2024-10-30 09:45,Receive,Reward,0,,"",0.1,SOL,0,,""
+e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6,2024-11-18 10:15,Receive,Reward,0,,"",0.8,DOT,0,,""
+f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7,2024-12-05 11:30,Buy,,1000.00,EUR,"",0.02,BTC,2.50,EUR,""

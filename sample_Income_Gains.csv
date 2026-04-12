@@ -1,0 +1,13 @@
+Date,Asset,Amount,Price per unit (EUR),Value (EUR),Transaction Type,Label
+2024-01-15 08:00,ADA,12.5,0.52,6.50,Receive,Reward
+2024-02-01 09:00,SOL,0.08,95.00,7.60,Receive,Reward
+2024-03-10 10:00,MATIC,25.0,0.85,21.25,Receive,Reward
+2024-04-05 11:00,DOT,1.2,7.50,9.00,Receive,Reward
+2024-05-20 12:00,ADA,15.0,0.48,7.20,Receive,Reward
+2024-06-15 13:00,SOL,0.12,130.00,15.60,Receive,Reward
+2024-07-08 14:00,MATIC,30.0,0.65,19.50,Receive,Reward
+2024-08-22 15:00,BNB,0.005,380.00,1.90,Receive,Reward
+2024-09-14 08:30,ADA,18.0,0.35,6.30,Receive,Reward
+2024-10-30 09:45,SOL,0.1,145.00,14.50,Receive,Reward
+2024-11-18 10:15,DOT,0.8,6.20,4.96,Receive,Reward
+2024-12-05 11:30,MATIC,20.0,0.55,11.00,Receive,Reward
